@@ -10,6 +10,8 @@ password=os.getenv('TOKEN')
 my_name='Александр Бабынин'
 friend_name='Ольга Бабынина'
 web_site='https://dvmn.org/profession-ref-program/babynin.home/PRPRq/'
+sender_mail='babynin.home@yandex.ru'
+recipient_mail='babynin.home@gmail.com'
 
 mail_draft='Привет, {fn}! {mn} приглашает тебя на сайт {ws}! \n\n\
 {ws} — это новая версия онлайн-курса по программированию. \n\
@@ -24,17 +26,15 @@ mail_draft='Привет, {fn}! {mn} приглашает тебя на сайт
 Регистрируйся → {ws} \n\
 На курсы, которые еще не вышли, можно подписаться и получить уведомление о релизе сразу на имейл.'.format(fn=friend_name,mn=my_name,ws=web_site)
 
-letter='From: babynin.home@yandex.ru\n\
-To: babynin.home@gmail.com\n\
+letter='From: {sm}\n\
+To: {rm}\n\
 Subject: Приглашение!\n\
 Content-Type: text/plain; charset="UTF-8";\n\n\
-{md}'.format(md=mail_draft)
+{md}'.format(md=mail_draft,sm=sender_mail,rm=recipient_mail)
 
 letter = letter.encode("UTF-8")
 
 server = smtplib.SMTP_SSL('smtp.yandex.ru', 465)
 server.login(login, password)
-server.sendmail('babynin.home@yandex.ru', 'babynin.home@gmail.com', letter)
+server.sendmail(sender_mail, recipient_mail, letter)
 server.quit()
-
-# print(letter)
